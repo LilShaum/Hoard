@@ -2,7 +2,9 @@
 
 A savings app that plays like a game, built for a friend who wanted saving to
 feel like something. Read `.claude/skills/app-making/SKILL.md` before doing any
-UI work here — it was written from this project's own mistakes.
+UI work here — it was written from this project's own mistakes. That file is
+also the tracked source of the account-wide app-making skill: change it here,
+then upload the same text to the account so the two never drift.
 
 ## How to work with me (the person you are talking to)
 
@@ -120,8 +122,10 @@ Do not relitigate these; they were decided with reasons.
   and everything dies on a confusing connection refused), then
   `BASE=... node scripts/e2e.mjs`
 - CI gates the deploy on the browser suite against the built sub-path site.
-- Commit to `claude/hoard-gc3crq`, and to `main` when the work is finished —
-  `main` deploys.
+- Work on a branch and open a pull request. Only `main` deploys, so nothing
+  is live until it is merged.
+- `REVIEW.md` lists what a reviewer flags here, one rule per kind of bug that
+  already shipped. When a miss gets through, add its rule there.
 
 Do not put test counts, or any number that will drift, into the README. It has
 already been wrong three times.
