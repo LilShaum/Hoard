@@ -1,0 +1,8 @@
+# Files that decide what counts as passing. With branch protection's
+# "require review from code owners" on, a change to any of them waits for
+# the owner, so a pull request cannot loosen its own checks.
+/.claude/            @LilShaum
+/.github/            @LilShaum
+/CLAUDE.md           @LilShaum
+/REVIEW.md           @LilShaum
+/scripts/e2e.mjs     @LilShaum

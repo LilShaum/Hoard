@@ -12,6 +12,10 @@ on:
   push:
     branches:
       - main
+  # Every pull request runs the same build, tests and browser suite, so a
+  # broken change is red before anyone merges it. The deploy job below only
+  # runs on main, so a pull request never publishes anything.
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -20,8 +24,9 @@ permissions:
   id-token: write
 
 # Never let two deploys race; a half-published site is worse than an old one.
+# Keyed by ref, so a pull request's run never cancels a deploy from main.
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -81,6 +86,7 @@ jobs:
           BASE="http://127.0.0.1:4173${PAGES_BASE}" node scripts/e2e.mjs
 
       - name: Configure Pages
+        if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
         with:
           # A no-op once Pages is on. It cannot switch Pages on by itself
@@ -89,7 +95,8 @@ jobs:
           # Pages once by hand: Settings -> Pages -> Source: GitHub Actions.
           enablement: true
 
-      - uses: actions/upload-pages-artifact@v3
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 

@@ -35,6 +35,11 @@ fired in months.
 - **A change to `.github/workflows/pages.yml` triggers.** Only `main` deploys.
   A second branch there makes every push to it a production release.
 
+## How to report
+
+- A claim about behaviour needs a file and a line as evidence.
+- Style and naming are a Nit. Report five Nits at most.
+
 ## Do not report
 
 - Style the linter or formatter already enforces.
